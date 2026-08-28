@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "song-bpm-prediction"
+version = "1.0.0"
+description = "K-Fold cross-validated machine-learning pipeline for predicting song BPM"
+requires-python = ">=3.10"
+
+[project.scripts]
+bpm-train = "song_bpm.train:main"
+bpm-predict = "song_bpm.predict:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
